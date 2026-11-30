@@ -41,7 +41,7 @@ export function ProductDescription({ html }: { html: string }) {
         <div
           ref={bodyRef}
           id="description-body"
-          className="prose-description overflow-hidden text-sm leading-[18.2px] text-gray-body [--lines:5] lg:text-base lg:leading-[20.8px] lg:[--lines:4]"
+          className="prose-description overflow-hidden text-sm leading-[18.2px] [overflow-wrap:anywhere] text-gray-body [--lines:5] lg:text-base lg:leading-[20.8px] lg:[--lines:4]"
           style={
             expanded
               ? undefined
