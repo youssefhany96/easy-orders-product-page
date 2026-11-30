@@ -5,6 +5,8 @@ A responsive product detail page built from the
 on top of the live EasyOrders product API. It has a persistent cart drawer, variant selection with
 availability rules, and tests from store unit tests up to Playwright end-to-end flows.
 
+**Live demo:** https://easy-orders-product-page-lac.vercel.app/
+
 **Stack:** React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 · Zustand + Immer ·
 TanStack Query (React Query v5) · Headless UI · Vitest + Testing Library · Playwright
 
@@ -55,7 +57,10 @@ override one, copy `.env.example` to `.env.local`:
 The task's getting-started steps use `create-react-app` and `npx tailwindcss init -p`. Neither
 works in 2026: CRA was deprecated in February 2025 and does not support React 19, and
 Tailwind CSS v4 removed the `init` command, since configuration now lives in CSS. Vite is one of
-the build tools the React docs recommend for a client-only app. Every other requested library is used.
+the build tools the React docs recommend for a client-only app. Every other requested library is
+used except `@tailwindcss/forms` and `@tailwindcss/typography`: the page has three form controls
+(the quantity input, the review filter checkboxes and the footer's email field), each styled
+directly, and the description's HTML gets a small `prose-description` utility in `index.css`.
 
 ## Scripts
 
@@ -332,6 +337,8 @@ product never triggers.
 
 ## Deployment
 
+Live on Vercel from `main`: https://easy-orders-product-page-lac.vercel.app/
+
 The build is a static SPA (`dist/`) and can be hosted anywhere.
 
 **Vercel:** import the repository. Vite and pnpm are detected from the config and
@@ -366,3 +373,4 @@ is needed.
   are outside this page's scope.
 - "Checkout" in the drawer shows a notice; there is no checkout endpoint in scope.
 - "View Size Chart" lists the available sizes; the API has no measurements.
+- The mobile gallery has no swipe gesture; the thumbnails and arrows work by tap.
